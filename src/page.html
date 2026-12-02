@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  THE SHINOBI CHRONICLE: a pop-up storybook
+  Copyright (c) 2026 Ayush Singhal. All rights reserved. Code, book design, scenes and paper art are original work;
+  no copying, re-hosting or commercial use without permission.
+  Built with the papercraft kit (paper material, cards, hinges, lens) and three.js.
+  Character artwork: "Naruto Chibi Pixel Character Sheet" supplied by the author. Naruto and all related characters
+  are the property of Masashi Kishimoto / Shueisha. Unofficial, non-commercial fan project.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Ayush Singhal">
+<meta name="copyright" content="© 2026 Ayush Singhal. All rights reserved.">
+<title>Shinobi Pop-Up Book</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#f4ead6; --ink:#3a291c; --red:#b8432f; --shadow:rgba(40,22,10,.35); }
+  html, body { margin:0; height:100%; overflow:hidden; background:#3a2a1f; }
+  body { font-family:Kalam, 'Comic Sans MS', cursive; color:var(--ink); -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; }
+  /* paper UI: cream card stock, a thin dark cut edge, a soft warm drop shadow */
+  .card { background:var(--cream); border:1.5px solid #5a3e2a; box-shadow:0 3px 0 #d9c7a4, 0 8px 18px var(--shadow); border-radius:3px; }
+  #caption { position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); transform:translateX(-50%) rotate(-.4deg); width:min(620px, calc(100% - 132px)); padding:10px 18px 12px; text-align:center; transition:opacity .35s, transform .35s; }
+  #caption.hide { opacity:0; transform:translateX(-50%) translateY(14px) rotate(-.4deg); }
+  #caption small { display:block; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--red); }
+  #caption h1 { margin:0; font:400 clamp(20px,3.2vw,30px)/1.15 'Yuji Syuku', serif; }
+  #caption p { margin:4px 0 0; font-size:clamp(13px,1.8vw,16px); line-height:1.35; opacity:.85; }
+  .nav { position:fixed; bottom:max(18px, env(safe-area-inset-bottom)); width:54px; height:54px; border-radius:50%; font:700 24px/1 Kalam, cursive; color:var(--ink); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .nav:active { transform:translateY(2px); box-shadow:0 1px 0 #d9c7a4, 0 4px 10px var(--shadow); }
+  .nav[disabled] { opacity:.35; cursor:default; }
+  #prev { left:max(14px, env(safe-area-inset-left)); } #next { right:max(14px, env(safe-area-inset-right)); }
+  #tools { position:fixed; top:max(12px, env(safe-area-inset-top)); right:max(12px, env(safe-area-inset-right)); display:flex; gap:8px; }
+  #tools button { font:700 13px Kalam, cursive; color:var(--ink); padding:6px 12px; cursor:pointer; }
+  #hint { position:fixed; left:50%; top:max(14px, env(safe-area-inset-top)); transform:translateX(-50%); color:#fff3dc; font-size:15px; opacity:.85; text-shadow:0 1px 3px #000a; pointer-events:none; text-align:center; transition:opacity .5s; white-space:nowrap; }
+  #bubble { position:fixed; padding:6px 12px 8px; pointer-events:none; font-size:15px; line-height:1.2; text-align:center; transform:translate(-50%,-100%) rotate(-1.5deg); opacity:0; transition:opacity .2s; white-space:nowrap; }
+  #bubble b { display:block; font:400 17px 'Yuji Syuku', serif; color:var(--red); }
+  #bubble.on { opacity:1; }
+  #load { position:fixed; inset:0; display:grid; place-items:center; color:#f4ead6; font-size:20px; background:#3a2a1f; transition:opacity .6s; z-index:5; }
+  #load.done { opacity:0; pointer-events:none; }
+  #copy { position:fixed; left:12px; top:max(12px, env(safe-area-inset-top)); color:#f4ead6; opacity:.55; font-size:11px; pointer-events:none; }
+  @media (max-width:560px) { #caption { width:calc(100% - 28px); bottom:84px; } #caption p { display:none; } #hint { font-size:13px; } }
+  @media (max-height:500px) { #caption { padding:3px 12px 5px; width:min(420px, calc(100% - 140px)); } #caption p, #caption small { display:none; } #caption h1 { font-size:18px; } .nav { width:44px; height:44px; font-size:20px; } }
+  @media (prefers-reduced-motion: reduce) { #caption { transition:none; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="load">folding the pages…</div>
+<div id="copy">© 2026 Ayush Singhal · fan-made</div>
+<div id="hint">click the book to open it</div>
+<div id="tools"><button class="card" id="snd" aria-label="Toggle sound">sound: on</button></div>
+<div id="caption" class="card hide"><small id="cNum"></small><h1 id="cTitle"></h1><p id="cText"></p></div>
+<button class="nav card" id="prev" aria-label="Previous page">‹</button>
+<button class="nav card" id="next" aria-label="Next page">›</button>
+<div id="bubble" class="card"></div>
+<script type="module">
+/*BUNDLE*/
+</script>
+</body>
+</html>
